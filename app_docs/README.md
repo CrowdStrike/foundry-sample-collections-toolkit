@@ -21,6 +21,8 @@ This sample is designed to show how to use collections in Falcon Foundry. It con
 4. Extensive integration testing for the CSV import via GitHub Actions.
 5. UI extensions on **Host setup and management** > **Host management** that can be used to do CRUD (Create, Read, Update, and Delete) on the `user_preferences` collection.
 
+   ![The User Preferences extension in a host's details panel, with theme, dashboard layout, and notification settings stored in the user_preferences collection](collections-toolkit-user-preferences.png)
+
 ## Usage
 
 After installing the app, go to **Fusion SOAR** > **Workflows** to see the test workflows for functions. Execute the **Test log_event_handler function** workflow to ensure it works. You can also run the **Test process_events_handler function** to verify its functionality. The **Test user_preferences collection** workflow shows how you can use built-in Fusion SOAR actions to CRUD a collection.
