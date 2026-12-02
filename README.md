@@ -17,6 +17,10 @@ page with a single click in the Foundry UI, or create an app from this template 
 
 The Collections Toolkit sample Foundry app shows how to use collections with functions, workflows, and UI extensions.
 
+The User Preferences extension appears in a host's details panel and saves each user's settings in the `user_preferences` collection:
+
+[![The User Preferences extension in a host's details panel, with theme, dashboard layout, and notification settings stored in the user_preferences collection](app_docs/collections-toolkit-user-preferences.png)](app_docs/collections-toolkit-user-preferences.png)
+
 ## Prerequisites
 
 * The Foundry CLI (instructions below).
