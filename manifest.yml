@@ -214,3 +214,5 @@ docs:
     id: ""
     path: app_docs
     entrypoint: README.md
+    links:
+        - collections-toolkit-user-preferences.png
