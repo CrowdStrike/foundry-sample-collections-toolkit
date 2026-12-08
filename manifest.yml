@@ -85,7 +85,8 @@ collections:
     - name: threat_intel
       description: Threat intelligence configuration data
       schema: collections/threat_intel.json
-      permissions: []
+      permissions:
+        - access:threat-intel
       workflow_integration:
         system_action: true
         tags:

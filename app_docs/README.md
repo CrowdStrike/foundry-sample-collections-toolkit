@@ -27,7 +27,7 @@ This sample is designed to show how to use collections in Falcon Foundry. It con
 
 - **Subscriptions**: Falcon Foundry, Falcon Insight, Falcon Next-Gen SIEM, or Charlotte Agentic SOAR lets you [install Falcon Foundry apps](https://docs.crowdstrike.com/access?ft:originId=y3b1305d). The base [execution entitlement tier](https://docs.crowdstrike.com/access?ft:originId=oe5fed33) includes 10,000 action executions a month, and each test workflow run uses some of them.
 - **Scopes**: The app requests no API scopes. Its functions, workflows, and UI extensions only read and write the app's own collections.
-- **Roles**: App User, App Developer, or Falcon Administrator can install the app. The app also defines a `threat-intel-access` role with an `access-threat-intel` permission, but none of its collections, functions, workflows, or extensions require that permission yet, so anyone in your CID can use the app once it's installed.
+- **Roles**: App User, App Developer, or Falcon Administrator can install the app. The app also defines a `threat-intel-access` role. Only users with that role can read or write the `threat_intel` collection, so a Falcon Administrator needs to assign it to anyone who should see that data. Everything else in the app is open to anyone in your CID once it's installed.
 
 ## Usage
 
