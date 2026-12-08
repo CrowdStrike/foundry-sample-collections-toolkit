@@ -85,7 +85,8 @@ collections:
     - name: threat_intel
       description: Threat intelligence configuration data
       schema: collections/threat_intel.json
-      permissions: []
+      permissions:
+        - access:threat-intel
       workflow_integration:
         system_action: true
         tags:
@@ -205,6 +206,10 @@ workflows:
     - id: ""
       name: Test user_preferences collection
       path: workflows/Test_user_preferences_collection.yml
+      permissions: []
+    - id: ""
+      name: Test threat_intel collection
+      path: workflows/Test_threat_intel_collection.yml
       permissions: []
 parsers: []
 logscale:
