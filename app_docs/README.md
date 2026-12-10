@@ -27,11 +27,11 @@ This sample is designed to show how to use collections in Falcon Foundry. It con
 
 - **Subscriptions**: Falcon Foundry, Falcon Insight, Falcon Next-Gen SIEM, or Charlotte Agentic SOAR lets you [install Falcon Foundry apps](https://docs.crowdstrike.com/access?ft:originId=y3b1305d). The base [execution entitlement tier](https://docs.crowdstrike.com/access?ft:originId=oe5fed33) includes 10,000 action executions a month, and each test workflow run uses some of them.
 - **Scopes**: The app requests no API scopes. Its functions, workflows, and UI extensions only read and write the app's own collections.
-- **Roles**: App User, App Developer, or Falcon Administrator can install the app. The app also defines a `threat-intel-access` role with an `access-threat-intel` permission, but none of its collections, functions, workflows, or extensions require that permission yet, so anyone in your CID can use the app once it's installed.
+- **Roles**: App User, App Developer, or Falcon Administrator can install the app. The app also defines a `threat-intel-access` role. Only users with that role can access the `threat_intel` collection. Falcon Foundry assigns new app roles to all Falcon Administrators, and an administrator can assign it to other users. Everything else in the app is open to anyone in your CID once it's installed.
 
 ## Usage
 
-After installing the app, go to **Fusion SOAR** > **Workflows** to see the test workflows for functions. Execute the **Test log_event_handler function** workflow to ensure it works. You can also run the **Test process_events_handler function** to verify its functionality. The **Test user_preferences collection** workflow shows how you can use built-in Fusion SOAR actions to CRUD a collection.
+After installing the app, go to **Fusion SOAR** > **Workflows** to see the test workflows for functions. Execute the **Test log_event_handler function** workflow to ensure it works. You can also run the **Test process_events_handler function** to verify its functionality. The **Test user_preferences collection** workflow shows how you can use built-in Fusion SOAR actions to CRUD a collection. The **Test threat_intel collection** workflow does the same for `threat_intel`, which only users with the `threat-intel-access` role can access.
 
 To test with larger datasets, you can generate and import 250 security events using the provided scripts. Navigate to the `functions` directory and run `python generate_security_events.py` to create a CSV file with sample security events. Then use the `csv-import` function with the `import-large-events.sh` script to import the data into your collection.
 
