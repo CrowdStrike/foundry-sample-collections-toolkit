@@ -42,6 +42,13 @@ test.describe('Collections Toolkit - E2E Tests', () => {
     await workflowsPage.verifyWorkflowExecutionCompleted();
   });
 
+  test('should execute Test threat_intel collection workflow', async ({ workflowsPage }) => {
+    test.setTimeout(180000);
+    await workflowsPage.navigateToWorkflows();
+    await workflowsPage.executeAndVerifyWorkflow('Test threat_intel collection');
+    await workflowsPage.verifyWorkflowExecutionCompleted();
+  });
+
   test('should execute Paginate security_events collection workflow', async ({ workflowsPage }) => {
     test.setTimeout(180000);
     await workflowsPage.navigateToWorkflows();

@@ -1,0 +1,43 @@
+name: Test threat_intel collection
+description: Workflow for the threat_intel collection, which requires the threat-intel-access role, to verify it works
+provision_on_install: true
+trigger:
+    next:
+        - add_object_to_threat_intel_5d0e7a41
+    name: On demand
+    parameters:
+        properties:
+            confidence-threshold:
+                type: integer
+                title: Confidence Threshold
+                default: 80
+            object-key:
+                type: string
+                title: Object Key
+                default: "e2e-threat-intel"
+                format: foundryCustomStorageObjectKey
+            user-id:
+                type: string
+                title: Email
+                default: email@example.com
+                format: email
+        type: object
+actions:
+    add_object_to_threat_intel_5d0e7a41:
+        next:
+            - get_object_from_threat_intel_8b31c6f2
+        id: collections.threat_intel.create
+        properties:
+            custom_storage_object_key: ${object-key}
+            confidenceThreshold: ${confidence-threshold}
+            userId: ${user-id}
+    get_object_from_threat_intel_8b31c6f2:
+        next:
+            - delete_object_from_threat_intel_c47a9e13
+        id: collections.threat_intel.get
+        properties:
+            custom_storage_object_key: ${object-key}
+    delete_object_from_threat_intel_c47a9e13:
+        id: collections.threat_intel.delete
+        properties:
+            custom_storage_object_key: ${object-key}
